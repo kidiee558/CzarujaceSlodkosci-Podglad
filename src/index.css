@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Quicksand", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-script: "Dancing Script", cursive;
+  
+  --color-brand-pink: #fdf2f8;
+  --color-brand-pink-dark: #fbcfe8;
+  --color-brand-pink-pudrowy: #fef2f2;
+  --color-brand-pink-accent: #f472b6;
+  --color-brand-cream: #fffafb;
+  --color-brand-cream-light: #fffdf8;
+  --color-brand-gold: #d4af37;
+  --color-brand-gold-light: #f9f1d7;
+  --color-brand-black: #4a3f3f;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-brand-cream);
+  color: var(--color-brand-black);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.text-gold {
+  color: var(--color-brand-gold);
+}
+
+.bg-gold {
+  background-color: var(--color-brand-gold);
+}
+
+.border-gold {
+  border-color: var(--color-brand-gold);
+}
+
+.gold-shimmer {
+  background: linear-gradient(
+    to right,
+    #d4af37 0%,
+    #f9f1d7 50%,
+    #d4af37 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
+}
+
+.pink-shimmer {
+  background: linear-gradient(
+    to right,
+    #f472b6 0%,
+    #fbcfe8 50%,
+    #f472b6 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Sweet details & animations */
+.polaroid {
+  background: #ffffff;
+  padding: 12px 12px 40px 12px;
+  box-shadow: 0 15px 35px -5px rgba(244, 114, 182, 0.2), 0 8px 10px -6px rgba(244, 114, 182, 0.1);
+  border-radius: 4px;
+  border: 1px solid #fdf2f8;
+}
+
+.marquee-container {
+  display: flex;
+  overflow: hidden;
+  user-select: none;
+  gap: 1.5rem;
+}
+
+.marquee-content {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-around;
+  min-w: 100%;
+  gap: 1.5rem;
+  animation: scroll 35s linear infinite;
+}
+
+.marquee-content.reverse {
+  animation: scroll-reverse 35s linear infinite;
+}
+
+@keyframes scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-100% - 1.5rem)); }
+}
+
+@keyframes scroll-reverse {
+  from { transform: translateX(calc(-100% - 1.5rem)); }
+  to { transform: translateX(0); }
+}
